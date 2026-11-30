@@ -1,4 +1,14 @@
 
+// STUDENT UTILITY HUB
+// GPA CALCULATOR VERSION 2
+
+const courseList = document.getElementById("course-list");
+const addCourseButton = document.getElementById("add-course");
+const calculateButton = document.getElementById("calculate-gpa");
+const gpaResult = document.getElementById("gpa-result");
+const gpaSummary = document.getElementById("gpa-summary");
+
+// Five-point grading scale
 const gradePoints = {
   A: 5,
   B: 4,
@@ -8,90 +18,108 @@ const gradePoints = {
   F: 0
 };
 
-const courseList = document.getElementById("course-list");
-const addButton = document.getElementById("add-course");
-const calculateButton = document.getElementById("calculate-gpa");
-const result = document.getElementById("gpa-result");
-
+// Create a new course row
 function addCourse() {
-  const course = document.createElement("div");
-  course.className = "course-row";
+  const row = document.createElement("div");
+  row.className = "course-row";
 
-  course.innerHTML = `
-    <input
-      type="number"
-      class="course-units"
-      placeholder="Units"
-      min="1"
-      max="30"
-      step="1"
-    >
+  const name = document.createElement("input");
+  name.type = "text";
+  name.placeholder = "Course name (e.g. ENG 301)";
+  name.className = "course-name";
+  name.setAttribute("aria-label", "Course name");
 
-    <select class="course-grade">
-      <option value="">Select grade</option>
-      <option value="A">A</option>
-      <option value="B">B</option>
-      <option value="C">C</option>
-      <option value="D">D</option>
-      <option value="E">E</option>
-      <option value="F">F</option>
-    </select>
+  const units = document.createElement("input");
+  units.type = "number";
+  units.placeholder = "Credit units";
+  units.min = "1";
+  units.step = "1";
+  units.className = "course-units";
+  units.setAttribute("aria-label", "Credit units");
 
-    <button type="button" class="remove-course">
-      Remove
-    </button>
-  `;
+  const grade = document.createElement("select");
+  grade.className = "course-grade";
+  grade.setAttribute("aria-label", "Course grade");
 
-  courseList.appendChild(course);
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Select grade";
+  grade.appendChild(placeholder);
+
+  Object.keys(gradePoints).forEach(letter => {
+    const option = document.createElement("option");
+    option.value = letter;
+    option.textContent = letter;
+    grade.appendChild(option);
+  });
+
+  const removeButton = document.createElement("button");
+  removeButton.type = "button";
+  removeButton.textContent = "Remove";
+  removeButton.className = "remove-course";
+
+  removeButton.addEventListener("click", function() {
+    row.remove();
+    gpaResult.textContent = "Course removed. Calculate again.";
+    gpaSummary.textContent = "";
+  });
+
+  row.appendChild(name);
+  row.appendChild(units);
+  row.appendChild(grade);
+  row.appendChild(removeButton);
+
+  courseList.appendChild(row);
 }
 
-addButton.addEventListener("click", addCourse);
+// Add course button
+addCourseButton.addEventListener("click", addCourse);
 
-courseList.addEventListener("click", function(event) {
-  if (event.target.classList.contains("remove-course")) {
-    event.target.parentElement.remove();
-  }
-});
-
+// Calculate GPA
 calculateButton.addEventListener("click", function() {
-  const courses = document.querySelectorAll(".course-row");
 
-  let totalPoints = 0;
-  let totalUnits = 0;
+  const rows = document.querySelectorAll(".course-row");
 
-  if (courses.length === 0) {
-    result.textContent = "Add at least one course.";
+  if (rows.length === 0) {
+    gpaResult.textContent = "Please add at least one course.";
+    gpaSummary.textContent = "";
     return;
   }
 
-  for (const course of courses) {
-    const units = Number(
-      course.querySelector(".course-units").value
-    );
+  let totalUnits = 0;
+  let totalPoints = 0;
+  let validCourses = 0;
 
-    const grade = course.querySelector(".course-grade").value;
+  for (const row of rows) {
 
-    if (
-      !Number.isInteger(units) ||
-      units < 1 ||
-      units > 30 ||
-      grade === ""
-    ) {
-      result.textContent =
-        "Please enter valid units and select every grade.";
+    const name = row.querySelector(".course-name").value.trim();
+    const units = Number(row.querySelector(".course-units").value);
+    const grade = row.querySelector(".course-grade").value;
+
+    if (!name || !Number.isInteger(units) || units <= 0 || !grade) {
+      gpaResult.textContent =
+        "Please complete every course name, credit unit and grade correctly.";
+      gpaSummary.textContent = "";
       return;
     }
 
-    totalPoints += units * gradePoints[grade];
+    const points = gradePoints[grade];
+
     totalUnits += units;
+    totalPoints += units * points;
+    validCourses++;
   }
 
   const gpa = totalPoints / totalUnits;
 
-  result.textContent =
-    "Your GPA is " + gpa.toFixed(2) +
-    " / 5.00";
+  gpaResult.textContent =
+    "Your GPA is " + gpa.toFixed(2) + " / 5.00";
+
+  gpaSummary.textContent =
+    "Courses: " + validCourses +
+    " | Total credit units: " + totalUnits +
+    " | Total weighted points: " + totalPoints;
 });
 
-// Start with one course row.
+// Start with one empty course
 addCourse();
