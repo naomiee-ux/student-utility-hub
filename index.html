@@ -22,7 +22,12 @@
 
     <section class="calculator">
       <h2>GPA Calculator</h2>
-      <p>Enter your course units and grades below.</p>
+      <p>Calculate your semester GPA using your course units and grades.</p>
+
+      <p class="scale-info">
+        Grading scale: A = 5, B = 4, C = 3,
+        D = 2, E = 1, F = 0.
+      </p>
 
       <div id="course-list"></div>
 
@@ -34,7 +39,11 @@
         Calculate GPA
       </button>
 
-      <h3 id="gpa-result">Your GPA will appear here.</h3>
+      <div id="gpa-result" aria-live="polite">
+        Your GPA will appear here.
+      </div>
+
+      <div id="gpa-summary" aria-live="polite"></div>
     </section>
   </main>
 
