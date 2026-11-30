@@ -51,3 +51,83 @@ footer {
   padding: 20px;
   color: #666;
 }
+/* GPA Calculator Design */
+
+.calculator {
+  background: white;
+  margin-top: 25px;
+  padding: 24px 18px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.calculator h2 {
+  color: #16865A;
+  text-align: center;
+}
+
+.calculator p {
+  text-align: center;
+  color: #666;
+}
+
+.course-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.course-row input,
+.course-row select {
+  flex: 1;
+  min-width: 90px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+}
+
+button {
+  background: #16865A;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  margin: 6px 3px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: 0.8;
+}
+
+.remove-course {
+  background: #d9534f;
+}
+
+#gpa-result {
+  background: #e9f6ef;
+  color: #16865A;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 14px;
+  }
+
+  .course-row {
+    flex-direction: column;
+  }
+
+  .course-row input,
+  .course-row select {
+    width: 100%;
+  }
+}
