@@ -123,3 +123,55 @@ calculateButton.addEventListener("click", function() {
 
 // Start with one empty course
 addCourse();
+
+// CGPA Calculator
+const calculateCGPAButton = document.getElementById("calculate-cgpa");
+const cgpaResult = document.getElementById("cgpa-result");
+
+calculateCGPAButton.addEventListener("click", function () {
+    const previousCGPA = document.getElementById("previous-cgpa").value.trim();
+    const previousUnits = document.getElementById("previous-units").value.trim();
+    const currentGPA = document.getElementById("current-gpa").value.trim();
+    const currentUnits = document.getElementById("current-units").value.trim();
+
+    if (
+        previousCGPA === "" ||
+        previousUnits === "" ||
+        currentGPA === "" ||
+        currentUnits === ""
+    ) {
+        cgpaResult.textContent = "Please complete all fields.";
+        return;
+    }
+
+    const prevCGPA = Number(previousCGPA);
+    const prevUnits = Number(previousUnits);
+    const currGPA = Number(currentGPA);
+    const currUnits = Number(currentUnits);
+
+    if (
+        !Number.isFinite(prevCGPA) ||
+        !Number.isInteger(prevUnits) ||
+        !Number.isFinite(currGPA) ||
+        !Number.isInteger(currUnits) ||
+        prevCGPA < 0 || prevCGPA > 5 ||
+        prevUnits < 0 ||
+        currGPA < 0 || currGPA > 5 ||
+        currUnits < 1
+    ) {
+        cgpaResult.textContent = "Please enter valid values.";
+        return;
+    }
+
+    const totalUnits = prevUnits + currUnits;
+
+    const totalPoints =
+        (prevCGPA * prevUnits) +
+        (currGPA * currUnits);
+
+    const cgpa = totalPoints / totalUnits;
+
+    cgpaResult.textContent =
+        "Your CGPA is " + cgpa.toFixed(2) + " / 5.00";
+});
+
