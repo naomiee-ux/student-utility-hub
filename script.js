@@ -175,3 +175,121 @@ calculateCGPAButton.addEventListener("click", function () {
         "Your CGPA is " + cgpa.toFixed(2) + " / 5.00";
 });
 
+// ACADEMIC PERFORMANCE TRACKER
+
+const semesterName = document.getElementById("semester-name");
+const semesterGPA = document.getElementById("semester-gpa");
+const semesterUnits = document.getElementById("semester-units");
+const addSemesterButton = document.getElementById("add-semester");
+const semesterHistory = document.getElementById("semester-history");
+const performanceSummary = document.getElementById("performance-summary");
+
+// Load saved semester records
+let semesters = [];
+
+try {
+    semesters = JSON.parse(
+        localStorage.getItem("academicSemesters")
+    ) || [];
+} catch (error) {
+    semesters = [];
+}
+
+// Display semester records
+function displaySemesters() {
+    semesterHistory.innerHTML = "";
+
+    let totalUnits = 0;
+    let totalPoints = 0;
+
+    semesters.forEach((semester, index) => {
+        totalUnits += semester.units;
+        totalPoints += semester.gpa * semester.units;
+
+        const record = document.createElement("div");
+        record.className = "semester-record";
+
+        const heading = document.createElement("h4");
+        heading.textContent = semester.name;
+
+        const details = document.createElement("p");
+        details.textContent =
+            "GPA: " + semester.gpa.toFixed(2) +
+            " | Credit Units: " + semester.units;
+
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+        removeButton.type = "button";
+
+        removeButton.addEventListener("click", function() {
+            semesters.splice(index, 1);
+            saveSemesters();
+            displaySemesters();
+        });
+
+        record.appendChild(heading);
+        record.appendChild(details);
+        record.appendChild(removeButton);
+
+        semesterHistory.appendChild(record);
+    });
+
+    if (totalUnits > 0) {
+        const cumulativeGPA = totalPoints / totalUnits;
+
+        performanceSummary.textContent =
+            "Overall CGPA: " + cumulativeGPA.toFixed(2) +
+            " / 5.00 | Total Credit Units: " + totalUnits;
+    } else {
+        performanceSummary.textContent =
+            "No semester records yet.";
+    }
+}
+
+// Save records to browser storage
+function saveSemesters() {
+    localStorage.setItem(
+        "academicSemesters",
+        JSON.stringify(semesters)
+    );
+}
+
+// Add a new semester
+addSemesterButton.addEventListener("click", function() {
+    const name = semesterName.value.trim();
+    const gpa = Number(semesterGPA.value);
+    const units = Number(semesterUnits.value);
+
+    if (
+        !name ||
+        semesterGPA.value === "" ||
+        semesterUnits.value === "" ||
+        !Number.isFinite(gpa) ||
+        !Number.isInteger(units) ||
+        gpa < 0 ||
+        gpa > 5 ||
+        units < 1
+    ) {
+        performanceSummary.textContent =
+            "Please enter a valid semester, GPA and credit units.";
+        return;
+    }
+
+    semesters.push({
+        name: name,
+        gpa: gpa,
+        units: units
+    });
+
+    saveSemesters();
+    displaySemesters();
+
+    semesterName.value = "";
+    semesterGPA.value = "";
+    semesterUnits.value = "";
+});
+
+// Display previously saved records
+displaySemesters();
+
+
