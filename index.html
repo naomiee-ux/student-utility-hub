@@ -2,161 +2,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Utility Hub</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Utility Hub - Free academic tools for university students.">
+    <title>Student Utility Hub</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <header>
-    <h1>Student Utility Hub</h1>
-    <p>Your academic companion.</p>
-  </header>
+    <header>
+        <h1>Student Utility Hub</h1>
+        <p>Your everyday academic companion.</p>
+    </header>
 
-  <main>
-    <section class="welcome">
-      <h2>Welcome, Student!</h2>
-      <p>Your journey to smarter studying starts here.</p>
-    </section>
+    <main>
 
-    <section class="calculator">
-      <h2>GPA Calculator</h2>
-      <p>Calculate your semester GPA using your course units and grades.</p>
+        <section class="welcome">
+            <h2>Welcome to Student Utility Hub</h2>
+            <p>Manage your academic journey with simple and useful student tools.</p>
+        </section>
 
-      <p class="scale-info">
-        Grading scale: A = 5, B = 4, C = 3,
-        D = 2, E = 1, F = 0.
-      </p>
+        <!-- GPA CALCULATOR -->
+        <section class="calculator" id="gpa-calculator">
+            <h2>GPA Calculator</h2>
+            <p>Calculate your semester GPA on a 5-point scale.</p>
 
-      <div id="course-list"></div>
+            <div id="course-list"></div>
 
-      <button type="button" id="add-course">
-        + Add Course
-      </button>
+            <button type="button" id="add-course">
+                Add Course
+            </button>
 
-      <button type="button" id="calculate-gpa">
-        Calculate GPA
-      </button>
+            <button type="button" id="calculate-gpa">
+                Calculate GPA
+            </button>
 
-      <div id="gpa-result" aria-live="polite">
-        Your GPA will appear here.
-      </div>
+            <div id="gpa-result" aria-live="polite"></div>
+            <div id="gpa-summary"></div>
+        </section>
 
-      <div id="gpa-summary" aria-live="polite"></div>
-    </section>
-    
-<section class="welcome" id="cgpa-calculator">
-  <h2>CGPA Calculator</h2>
+        <!-- CGPA CALCULATOR -->
+        <section class="calculator" id="cgpa-calculator">
+            <h2>CGPA Calculator</h2>
+            <p>Calculate your updated cumulative grade point average.</p>
 
-  <p>
-    Calculate your cumulative academic performance
-    across semesters.
-  </p>
+            <label for="previous-cgpa">Previous CGPA</label>
+            <input
+                type="number"
+                id="previous-cgpa"
+                min="0"
+                max="5"
+                step="0.01"
+                placeholder="e.g. 4.38"
+            >
 
-  <label for="previous-cgpa">
-    Previous CGPA
-  </label>
-  <input
-    type="number"
-    id="previous-cgpa"
-    placeholder="e.g. 4.20"
-    min="0"
-    max="5"
-    step="0.01"
-  >
+            <label for="previous-units">Previous Credit Units</label>
+            <input
+                type="number"
+                id="previous-units"
+                min="0"
+                step="1"
+                placeholder="e.g. 40"
+            >
 
-  <label for="previous-units">
-    Previous Total Credit Units
-  </label>
-  <input
-    type="number"
-    id="previous-units"
-    placeholder="e.g. 40"
-    min="0"
-    step="1"
-  >
+            <label for="current-gpa">Current Semester GPA</label>
+            <input
+                type="number"
+                id="current-gpa"
+                min="0"
+                max="5"
+                step="0.01"
+                placeholder="e.g. 4.00"
+            >
 
-  <label for="current-gpa">
-    Current Semester GPA
-  </label>
-  <input
-    type="number"
-    id="current-gpa"
-    placeholder="e.g. 4.50"
-    min="0"
-    max="5"
-    step="0.01"
-  >
+            <label for="current-units">Current Semester Credit Units</label>
+            <input
+                type="number"
+                id="current-units"
+                min="1"
+                step="1"
+                placeholder="e.g. 21"
+            >
 
-  <label for="current-units">
-    Current Semester Credit Units
-  </label>
-  <input
-    type="number"
-    id="current-units"
-    placeholder="e.g. 21"
-    min="1"
-    step="1"
-  >
+            <button type="button" id="calculate-cgpa">
+                Calculate CGPA
+            </button>
 
-  <button type="button" id="calculate-cgpa">
-    Calculate CGPA
-  </button>
+            <div id="cgpa-result" aria-live="polite"></div>
+        </section>
 
-  <div id="cgpa-result" aria-live="polite"></div>
-</section> 
-<section class="welcome" id="performance-tracker">
-    <h2>Academic Performance Tracker</h2>
+        <!-- ACADEMIC PERFORMANCE TRACKER -->
+        <section class="calculator" id="performance-tracker">
+            <h2>Academic Performance Tracker</h2>
+            <p>Record your semester results and monitor your progress.</p>
 
-    <p>
-        Track your academic performance across semesters
-        and monitor your progress.
-    </p>
+            <label for="semester-name">Semester Name</label>
+            <input
+                type="text"
+                id="semester-name"
+                placeholder="e.g. 300 Level First Semester"
+            >
 
-    <label for="semester-name">Semester</label>
-    <input
-        type="text"
-        id="semester-name"
-        placeholder="e.g. 300 Level First Semester"
-    >
+            <label for="semester-gpa">Semester GPA</label>
+            <input
+                type="number"
+                id="semester-gpa"
+                min="0"
+                max="5"
+                step="0.01"
+                placeholder="e.g. 4.50"
+            >
 
-    <label for="semester-gpa">Semester GPA</label>
-    <input
-        type="number"
-        id="semester-gpa"
-        min="0"
-        max="5"
-        step="0.01"
-        placeholder="e.g. 4.50"
-    >
+            <label for="semester-units">Credit Units</label>
+            <input
+                type="number"
+                id="semester-units"
+                min="1"
+                step="1"
+                placeholder="e.g. 21"
+            >
 
-    <label for="semester-units">Credit Units</label>
-    <input
-        type="number"
-        id="semester-units"
-        min="1"
-        step="1"
-        placeholder="e.g. 21"
-    >
+            <button type="button" id="add-semester">
+                Add Semester
+            </button>
 
-    <button type="button" id="add-semester">
-        Add Semester
-    </button>
+            <div id="performance-summary" aria-live="polite">
+                No semester records yet.
+            </div>
 
-    <div id="performance-summary" aria-live="polite"></div>
+            <h3>Semester History</h3>
+            <div id="semester-history"></div>
+        </section>
 
-    <h3>Semester History</h3>
-    <div id="semester-history"></div>
-</section>
+        <!-- DIGITAL PRODUCT: COMING SOON -->
+        <section class="welcome" id="student-resources">
+            <h2>Student Resources</h2>
+            <p>University Survival Kit — coming soon.</p>
+        </section>
 
+    </main>
 
-  </main>
+    <footer>
+        <p>Student Utility Hub &copy; 2026</p>
+        <p>Built to make student life easier.</p>
+    </footer>
 
-  <footer>
-    <p>Student Utility Hub &copy; 2026</p>
-  </footer>
+    <script src="script.js"></script>
 
-  <script src="script.js"></script>
 </body>
 </html>
