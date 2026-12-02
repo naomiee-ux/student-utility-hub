@@ -1,0 +1,328 @@
+
+// ==========================================
+// STUDENT UTILITY HUB
+// GPA CALCULATOR
+// ==========================================
+
+const courseList = document.getElementById("course-list");
+const addCourseButton = document.getElementById("add-course");
+const calculateGPAButton = document.getElementById("calculate-gpa");
+const gpaResult = document.getElementById("gpa-result");
+const gpaSummary = document.getElementById("gpa-summary");
+
+const gradePoints = {
+    A: 5,
+    B: 4,
+    C: 3,
+    D: 2,
+    E: 1,
+    F: 0
+};
+
+function addCourse() {
+    if (!courseList) return;
+
+    const course = document.createElement("div");
+    course.className = "course-row";
+
+    const nameLabel = document.createElement("label");
+    nameLabel.textContent = "Course Name";
+
+    const nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.className = "course-name";
+    nameInput.placeholder = "e.g. ENG 301";
+
+    const unitLabel = document.createElement("label");
+    unitLabel.textContent = "Credit Units";
+
+    const unitInput = document.createElement("input");
+    unitInput.type = "number";
+    unitInput.className = "course-units";
+    unitInput.min = "1";
+    unitInput.step = "1";
+    unitInput.placeholder = "e.g. 3";
+
+    const gradeLabel = document.createElement("label");
+    gradeLabel.textContent = "Grade";
+
+    const gradeSelect = document.createElement("select");
+    gradeSelect.className = "course-grade";
+
+    ["A", "B", "C", "D", "E", "F"].forEach(grade => {
+        const option = document.createElement("option");
+        option.value = grade;
+        option.textContent = grade;
+        gradeSelect.appendChild(option);
+    });
+
+    course.append(
+        nameLabel, nameInput,
+        unitLabel, unitInput,
+        gradeLabel, gradeSelect
+    );
+
+    courseList.appendChild(course);
+}
+
+if (addCourseButton && courseList) {
+    addCourseButton.addEventListener("click", addCourse);
+
+    if (courseList.children.length === 0) {
+        addCourse();
+    }
+}
+
+if (calculateGPAButton) {
+    calculateGPAButton.addEventListener("click", function () {
+        const courses = document.querySelectorAll(".course-row");
+
+        let totalUnits = 0;
+        let totalPoints = 0;
+        let valid = true;
+
+        courses.forEach(course => {
+            const unitsInput = course.querySelector(".course-units");
+            const gradeInput = course.querySelector(".course-grade");
+
+            const units = Number(unitsInput.value);
+            const grade = gradeInput.value;
+
+            if (
+                unitsInput.value === "" ||
+                !Number.isInteger(units) ||
+                units < 1 ||
+                !(grade in gradePoints)
+            ) {
+                valid = false;
+                return;
+            }
+
+            totalUnits += units;
+            totalPoints += units * gradePoints[grade];
+        });
+
+        if (!valid || totalUnits === 0) {
+            gpaResult.textContent =
+                "Please enter valid credit units and grades for every course.";
+            if (gpaSummary) gpaSummary.textContent = "";
+            return;
+        }
+
+        const gpa = totalPoints / totalUnits;
+
+        gpaResult.textContent =
+            "Your GPA is " + gpa.toFixed(2) + " / 5.00";
+
+        if (gpaSummary) {
+            gpaSummary.textContent =
+                "Total Credit Units: " + totalUnits +
+                " | Total Grade Points: " + totalPoints;
+        }
+    });
+}
+
+
+// ==========================================
+// CGPA CALCULATOR
+// ==========================================
+
+const calculateCGPAButton =
+    document.getElementById("calculate-cgpa");
+
+if (calculateCGPAButton) {
+    calculateCGPAButton.addEventListener("click", function () {
+        const previousCGPA =
+            document.getElementById("previous-cgpa");
+
+        const previousUnits =
+            document.getElementById("previous-units");
+
+        const currentGPA =
+            document.getElementById("current-gpa");
+
+        const currentUnits =
+            document.getElementById("current-units");
+
+        const result = document.getElementById("cgpa-result");
+
+        const oldGPA = Number(previousCGPA.value);
+        const oldUnits = Number(previousUnits.value);
+        const newGPA = Number(currentGPA.value);
+        const newUnits = Number(currentUnits.value);
+
+        if (
+            previousCGPA.value === "" ||
+            previousUnits.value === "" ||
+            currentGPA.value === "" ||
+            currentUnits.value === "" ||
+            !Number.isFinite(oldGPA) ||
+            !Number.isInteger(oldUnits) ||
+            !Number.isFinite(newGPA) ||
+            !Number.isInteger(newUnits) ||
+            oldGPA < 0 || oldGPA > 5 ||
+            newGPA < 0 || newGPA > 5 ||
+            oldUnits < 0 ||
+            newUnits < 1
+        ) {
+            result.textContent =
+                "Please enter valid CGPA, GPA and credit units.";
+            return;
+        }
+
+        const totalUnits = oldUnits + newUnits;
+
+        const totalPoints =
+            (oldGPA * oldUnits) + (newGPA * newUnits);
+
+        const cgpa = totalPoints / totalUnits;
+
+        result.textContent =
+            "Your new CGPA is " + cgpa.toFixed(2) + " / 5.00";
+    });
+}
+
+
+// ==========================================
+// ACADEMIC PERFORMANCE TRACKER
+// ==========================================
+
+const semesterName =
+    document.getElementById("semester-name");
+
+const semesterGPA =
+    document.getElementById("semester-gpa");
+
+const semesterUnits =
+    document.getElementById("semester-units");
+
+const addSemesterButton =
+    document.getElementById("add-semester");
+
+const semesterHistory =
+    document.getElementById("semester-history");
+
+const performanceSummary =
+    document.getElementById("performance-summary");
+
+let semesters = [];
+
+try {
+    semesters =
+        JSON.parse(localStorage.getItem("academicSemesters")) || [];
+
+    if (!Array.isArray(semesters)) {
+        semesters = [];
+    }
+} catch (error) {
+    semesters = [];
+}
+
+function saveSemesters() {
+    try {
+        localStorage.setItem(
+            "academicSemesters",
+            JSON.stringify(semesters)
+        );
+    } catch (error) {
+        performanceSummary.textContent =
+            "Unable to save records in this browser.";
+    }
+}
+
+function displaySemesters() {
+    if (!semesterHistory || !performanceSummary) return;
+
+    semesterHistory.innerHTML = "";
+
+    let totalUnits = 0;
+    let totalPoints = 0;
+
+    semesters.forEach((semester, index) => {
+        totalUnits += semester.units;
+        totalPoints += semester.gpa * semester.units;
+
+        const record = document.createElement("div");
+        record.className = "semester-record";
+
+        const heading = document.createElement("h4");
+        heading.textContent = semester.name;
+
+        const details = document.createElement("p");
+        details.textContent =
+            "GPA: " + semester.gpa.toFixed(2) +
+            " | Credit Units: " + semester.units;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener("click", function () {
+            semesters.splice(index, 1);
+            saveSemesters();
+            displaySemesters();
+        });
+
+        record.append(heading, details, removeButton);
+        semesterHistory.appendChild(record);
+    });
+
+    if (totalUnits > 0) {
+        const cumulativeGPA = totalPoints / totalUnits;
+
+        performanceSummary.textContent =
+            "Overall CGPA: " + cumulativeGPA.toFixed(2) +
+            " / 5.00 | Total Credit Units: " + totalUnits;
+    } else {
+        performanceSummary.textContent =
+            "No semester records yet.";
+    }
+}
+
+if (
+    addSemesterButton &&
+    semesterName &&
+    semesterGPA &&
+    semesterUnits
+) {
+    addSemesterButton.addEventListener("click", function () {
+        const name = semesterName.value.trim();
+        const gpa = Number(semesterGPA.value);
+        const units = Number(semesterUnits.value);
+
+        if (
+            !name ||
+            semesterGPA.value === "" ||
+            semesterUnits.value === "" ||
+            !Number.isFinite(gpa) ||
+            !Number.isInteger(units) ||
+            gpa < 0 ||
+            gpa > 5 ||
+            units < 1
+        ) {
+            performanceSummary.textContent =
+                "Please enter a valid semester, GPA and credit units.";
+            return;
+        }
+
+        semesters.push({
+            name: name,
+            gpa: gpa,
+            units: units
+        });
+
+        saveSemesters();
+        displaySemesters();
+
+        semesterName.value = "";
+        semesterGPA.value = "";
+        semesterUnits.value = "";
+    });
+}
+
+displaySemesters();
+
+
+// ==========================================
+// END OF STUDENT UTILITY HUB JAVASCRIPT
+// ==========================================
